@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nested JSON Flattener &amp; CSV Exporter | DevSchema Convert Studio</title>
+  <meta name="description" content="Flatten deeply nested JSON API exports into tabular RFC-4180 CSV columns for Excel, BigQuery, and pandas." />
+  <link rel="canonical" href="https://alexgootvn4-0605.github.io/dev-schema-convert-studio/tools/json-array-flatten-csv.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nested JSON Flattener &amp; CSV Exporter" />
+  <meta property="og:description" content="Flatten deeply nested JSON API exports into tabular RFC-4180 CSV columns for Excel, BigQuery, and pandas." />
+  <meta property="og:url" content="https://alexgootvn4-0605.github.io/dev-schema-convert-studio/tools/json-array-flatten-csv.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Nested JSON Flattener & CSV Exporter",
+  "description": "Flatten deeply nested JSON API exports into tabular RFC-4180 CSV columns for Excel, BigQuery, and pandas.",
+  "url": "https://alexgootvn4-0605.github.io/dev-schema-convert-studio/tools/json-array-flatten-csv.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-icon" src="../favicon.svg" alt="DevSchema Studio" />
+        <div>
+          <div class="brand-title">
+            <a href="../index.html" style="color:inherit">DevSchema Convert Studio</a>
+            <span class="pill pill-emerald">100% Client-Side</span>
+            <span class="pill pill-cyan">Workflows</span>
+          </div>
+          <p class="brand-sub">Zero-server developer schema inference, RFC-4180 CSV, JWT, HMAC &amp; Cron workbench.</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="btn" href="../index.html">All 11 Engines</a>
+        <button id="theme-toggle" class="btn" type="button">Light Mode</button>
+      </div>
+    </header>
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>/</span>
+      <span>Workflows</span>
+      <span>/</span>
+      <strong>Nested JSON Flattener &amp; CSV Exporter</strong>
+    </nav>
+
+    <main id="workbench-root" class="workbench" data-tool-id="json-csv" data-preset='{&quot;direction&quot;:&quot;json2csv&quot;,&quot;delimiter&quot;:&quot;,&quot;}'>
+      <div class="wb-header">
+        <div>
+          <h1 id="wb-title" class="wb-title">Nested JSON Flattener &amp; CSV Exporter</h1>
+          <p id="wb-desc" class="wb-desc">Convert nested API pagination arrays into flat, spreadsheet-safe CSV tables using dot-path column headers.</p>
+        </div>
+        <div class="top-actions">
+          <button id="sample-btn" class="btn" type="button">Reset Sample</button>
+          <button id="clear-btn" class="btn btn-ghost" type="button">Clear</button>
+          <button id="run-btn" class="btn btn-primary" type="button">Convert</button>
+        </div>
+      </div>
+
+      <div id="options-bar" class="options-bar"></div>
+      <div id="extra-inputs" class="extra-inputs" style="display:none"></div>
+
+      <div class="split-panes">
+        <div class="pane">
+          <div class="pane-head">
+            <span id="input-label">Input</span>
+          </div>
+          <textarea id="input-editor" class="code-area" spellcheck="false" aria-label="Tool input"></textarea>
+        </div>
+        <div class="pane">
+          <div class="pane-head">
+            <span id="output-label">Output</span>
+            <div class="top-actions">
+              <button id="copy-btn" class="btn" type="button">Copy</button>
+              <button id="download-btn" class="btn" type="button">Download</button>
+            </div>
+          </div>
+          <textarea id="output-editor" class="code-area" readonly spellcheck="false" aria-label="Tool output"></textarea>
+        </div>
+      </div>
+
+      <div id="status-banner" class="status-banner">Ready.</div>
+    </main>
+
+    <section class="card">
+      <h2>Conversion Rules &amp; Behavior</h2>
+      <table class="ref-table">
+        <thead>
+          <tr>
+            <th>Input / Construct</th>
+            <th>Generated Output</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>a.b.c</code></td><td><code>a.b.c column</code></td><td>Union of keys across all rows</td></tr>
+          <tr><td><code>Missing keys</code></td><td><code>Empty cell</code></td><td>Maintains rectangular grid alignment</td></tr>
+          <tr><td><code>Arrays</code></td><td><code>JSON serialized</code></td><td>Preserves tags/lists cleanly</td></tr>
+          <tr><td><code>Semicolon / Tab</code></td><td><code>Selectable delimiter</code></td><td>Supports EU Excel &amp; TSV exports</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Related Developer Converters</h2>
+      <div class="grid-4">
+        <a class="tool-card" href="./json-to-csv.html">
+          <strong>JSON to RFC-4180 CSV Converter</strong>
+          <span>Flatten nested JSON arrays into RFC-4180 compliant CSV with proper quote escaping, multiline cells, and custom delimiters.</span>
+        </a>
+        <a class="tool-card" href="./csv-to-json.html">
+          <strong>RFC-4180 CSV to JSON Converter</strong>
+          <span>Parse RFC-4180 CSV files with multiline quoted fields and escaped quotes into clean typed JSON arrays offline.</span>
+        </a>
+        <a class="tool-card" href="./api-response-to-typescript-zod.html">
+          <strong>API Response to TypeScript + Zod</strong>
+          <span>Turn real REST or GraphQL JSON responses into runtime Zod validators with inferred TypeScript types in one step.</span>
+        </a>
+        <a class="tool-card" href="./openapi-payload-to-pydantic.html">
+          <strong>API Payload to FastAPI Pydantic v2</strong>
+          <span>Generate FastAPI-ready Python Pydantic v2 BaseModel schemas with Field aliases directly from API JSON payloads.</span>
+        </a>
+        <a class="tool-card" href="./json-to-typescript.html">
+          <strong>JSON to TypeScript Interface Converter</strong>
+          <span>Convert nested JSON payloads and object arrays into strict TypeScript interfaces and union types 100% client-side.</span>
+        </a>
+        <a class="tool-card" href="./json-to-zod.html">
+          <strong>JSON to Zod Schema Generator</strong>
+          <span>Generate runtime Zod validation schemas with .email(), .uuid(), .url(), and .datetime() refinements from JSON in your browser.</span>
+        </a>
+        <a class="tool-card" href="./json-to-go-struct.html">
+          <strong>JSON to Go Struct Converter</strong>
+          <span>Generate idiomatic Go structs with json omitempty tags, normalized ID/URL/API acronyms, and pointer fields offline.</span>
+        </a>
+        <a class="tool-card" href="./json-to-pydantic.html">
+          <strong>JSON to Python Pydantic v2 Model</strong>
+          <span>Generate Python 3.11+ Pydantic v2 BaseModel classes with Field(alias=...) and union types locally in browser.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+  <h2>DevIntel Free Tools &amp; Ecosystem</h2>
+  <p>Explore companion client-side engineering tools, security checklists, and starter kits:</p>
+  <div class="grid-4">
+    <a class="tool-card" href="https://alexgootvn4-0605.github.io/ai-cloud-cost-calculator/" target="_blank" rel="noopener">
+      <strong>AI &amp; Cloud Cost Calculator</strong>
+      <span>Compare LLM API token spend, GPU cloud pricing &amp; RAG costs.</span>
+    </a>
+    <a class="tool-card" href="https://alexgootvn4-0605.github.io/openapi-to-mcp-studio/" target="_blank" rel="noopener">
+      <strong>OpenAPI to MCP Studio</strong>
+      <span>Convert OpenAPI 3.x specs into production MCP tool servers.</span>
+    </a>
+    <a class="tool-card" href="https://alexgootvn4-0605.github.io/devintel-security-audits/" target="_blank" rel="noopener">
+      <strong>DevIntel Security Audits</strong>
+      <span>OWASP API, KEV/CVE &amp; dependency security audit checklists.</span>
+    </a>
+    <a class="tool-card" href="https://payhip.com/DevIntelStore" target="_blank" rel="noopener">
+      <strong>DevIntel Digital Store (Payhip)</strong>
+      <span>Download production starter kits, datasets &amp; engineering packs.</span>
+    </a>
+  </div>
+</section>
+    <footer class="footer">
+  <div class="ecosystem-links">
+    <a class="eco-pill" href="../index.html">Studio Home</a>
+    <a class="eco-pill" href="https://alexgootvn4-0605.github.io/ai-cloud-cost-calculator/" target="_blank" rel="noopener">AI &amp; Cloud Cost Calculator</a>
+    <a class="eco-pill" href="https://alexgootvn4-0605.github.io/openapi-to-mcp-studio/" target="_blank" rel="noopener">OpenAPI to MCP Studio</a>
+    <a class="eco-pill" href="https://alexgootvn4-0605.github.io/devintel-security-audits/" target="_blank" rel="noopener">DevIntel Security Audits</a>
+    <a class="eco-pill" href="https://payhip.com/DevIntelStore" target="_blank" rel="noopener">DevIntel Digital Store (Payhip)</a>
+  </div>
+  <div>100% client-side execution. No payloads, JWTs, .env secrets, or webhook keys leave your browser.</div>
+</footer>
+  </div>
+  <script type="module" src="../src/app.js"></script>
+</body>
+</html>

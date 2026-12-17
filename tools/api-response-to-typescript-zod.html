@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REST API Response to TypeScript + Zod Schema | DevSchema Convert Studio</title>
+  <meta name="description" content="Turn real REST or GraphQL JSON responses into runtime Zod validators with inferred TypeScript types in one step." />
+  <link rel="canonical" href="https://alexgootvn4-0605.github.io/dev-schema-convert-studio/tools/api-response-to-typescript-zod.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="REST API Response to TypeScript + Zod Schema" />
+  <meta property="og:description" content="Turn real REST or GraphQL JSON responses into runtime Zod validators with inferred TypeScript types in one step." />
+  <meta property="og:url" content="https://alexgootvn4-0605.github.io/dev-schema-convert-studio/tools/api-response-to-typescript-zod.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "REST API Response to TypeScript + Zod Schema",
+  "description": "Turn real REST or GraphQL JSON responses into runtime Zod validators with inferred TypeScript types in one step.",
+  "url": "https://alexgootvn4-0605.github.io/dev-schema-convert-studio/tools/api-response-to-typescript-zod.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-icon" src="../favicon.svg" alt="DevSchema Studio" />
+        <div>
+          <div class="brand-title">
+            <a href="../index.html" style="color:inherit">DevSchema Convert Studio</a>
+            <span class="pill pill-emerald">100% Client-Side</span>
+            <span class="pill pill-cyan">Workflows</span>
+          </div>
+          <p class="brand-sub">Zero-server developer schema inference, RFC-4180 CSV, JWT, HMAC &amp; Cron workbench.</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="btn" href="../index.html">All 11 Engines</a>
+        <button id="theme-toggle" class="btn" type="button">Light Mode</button>
+      </div>
+    </header>
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>/</span>
+      <span>Workflows</span>
+      <span>/</span>
+      <strong>API Response to TypeScript + Zod</strong>
+    </nav>
+
+    <main id="workbench-root" class="workbench" data-tool-id="json-zod" data-preset='{&quot;rootName&quot;:&quot;ApiResponse&quot;,&quot;smartFormats&quot;:true}'>
+      <div class="wb-header">
+        <div>
+          <h1 id="wb-title" class="wb-title">API Response to TypeScript + Zod</h1>
+          <p id="wb-desc" class="wb-desc">Eliminate manual DTO boilerplate: infer Zod runtime validation and static TypeScript types together from any API sample.</p>
+        </div>
+        <div class="top-actions">
+          <button id="sample-btn" class="btn" type="button">Reset Sample</button>
+          <button id="clear-btn" class="btn btn-ghost" type="button">Clear</button>
+          <button id="run-btn" class="btn btn-primary" type="button">Convert</button>
+        </div>
+      </div>
+
+      <div id="options-bar" class="options-bar"></div>
+      <div id="extra-inputs" class="extra-inputs" style="display:none"></div>
+
+      <div class="split-panes">
+        <div class="pane">
+          <div class="pane-head">
+            <span id="input-label">Input</span>
+          </div>
+          <textarea id="input-editor" class="code-area" spellcheck="false" aria-label="Tool input"></textarea>
+        </div>
+        <div class="pane">
+          <div class="pane-head">
+            <span id="output-label">Output</span>
+            <div class="top-actions">
+              <button id="copy-btn" class="btn" type="button">Copy</button>
+              <button id="download-btn" class="btn" type="button">Download</button>
+            </div>
+          </div>
+          <textarea id="output-editor" class="code-area" readonly spellcheck="false" aria-label="Tool output"></textarea>
+        </div>
+      </div>
+
+      <div id="status-banner" class="status-banner">Ready.</div>
+    </main>
+
+    <section class="card">
+      <h2>Conversion Rules &amp; Behavior</h2>
+      <table class="ref-table">
+        <thead>
+          <tr>
+            <th>Input / Construct</th>
+            <th>Generated Output</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>Schema + Type</code></td><td><code>export const + export type</code></td><td>Single source of truth via z.infer</td></tr>
+          <tr><td><code>Optional array keys</code></td><td><code>.optional()</code></td><td>Detected across heterogeneous array items</td></tr>
+          <tr><td><code>Refinements</code></td><td><code>.uuid() / .email() / .datetime()</code></td><td>Catches malformed API payloads at boundary</td></tr>
+          <tr><td><code>Zero deps</code></td><td><code>Pure TypeScript + Zod</code></td><td>Ready for Next.js, tRPC &amp; Hono</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Related Developer Converters</h2>
+      <div class="grid-4">
+        <a class="tool-card" href="./json-to-zod.html">
+          <strong>JSON to Zod Schema Generator</strong>
+          <span>Generate runtime Zod validation schemas with .email(), .uuid(), .url(), and .datetime() refinements from JSON in your browser.</span>
+        </a>
+        <a class="tool-card" href="./openapi-payload-to-pydantic.html">
+          <strong>API Payload to FastAPI Pydantic v2</strong>
+          <span>Generate FastAPI-ready Python Pydantic v2 BaseModel schemas with Field aliases directly from API JSON payloads.</span>
+        </a>
+        <a class="tool-card" href="./json-array-flatten-csv.html">
+          <strong>Nested JSON Flattener &amp; CSV Exporter</strong>
+          <span>Flatten deeply nested JSON API exports into tabular RFC-4180 CSV columns for Excel, BigQuery, and pandas.</span>
+        </a>
+        <a class="tool-card" href="./dotenv-secrets-validator.html">
+          <strong>.env Config Parser &amp; Validator</strong>
+          <span>Inspect and validate .env files locally by converting them to structured JSON with optional boolean/number type coercion.</span>
+        </a>
+        <a class="tool-card" href="./json-to-typescript.html">
+          <strong>JSON to TypeScript Interface Converter</strong>
+          <span>Convert nested JSON payloads and object arrays into strict TypeScript interfaces and union types 100% client-side.</span>
+        </a>
+        <a class="tool-card" href="./json-to-go-struct.html">
+          <strong>JSON to Go Struct Converter</strong>
+          <span>Generate idiomatic Go structs with json omitempty tags, normalized ID/URL/API acronyms, and pointer fields offline.</span>
+        </a>
+        <a class="tool-card" href="./json-to-pydantic.html">
+          <strong>JSON to Python Pydantic v2 Model</strong>
+          <span>Generate Python 3.11+ Pydantic v2 BaseModel classes with Field(alias=...) and union types locally in browser.</span>
+        </a>
+        <a class="tool-card" href="./json-to-sql.html">
+          <strong>JSON to SQL CREATE TABLE Generator</strong>
+          <span>Generate PostgreSQL or SQLite CREATE TABLE DDL statements with UUID, TIMESTAMPTZ, JSONB, and NOT NULL inference.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+  <h2>DevIntel Free Tools &amp; Ecosystem</h2>
+  <p>Explore companion client-side engineering tools, security checklists, and starter kits:</p>
+  <div class="grid-4">
+    <a class="tool-card" href="https://alexgootvn4-0605.github.io/ai-cloud-cost-calculator/" target="_blank" rel="noopener">
+      <strong>AI &amp; Cloud Cost Calculator</strong>
+      <span>Compare LLM API token spend, GPU cloud pricing &amp; RAG costs.</span>
+    </a>
+    <a class="tool-card" href="https://alexgootvn4-0605.github.io/openapi-to-mcp-studio/" target="_blank" rel="noopener">
+      <strong>OpenAPI to MCP Studio</strong>
+      <span>Convert OpenAPI 3.x specs into production MCP tool servers.</span>
+    </a>
+    <a class="tool-card" href="https://alexgootvn4-0605.github.io/devintel-security-audits/" target="_blank" rel="noopener">
+      <strong>DevIntel Security Audits</strong>
+      <span>OWASP API, KEV/CVE &amp; dependency security audit checklists.</span>
+    </a>
+    <a class="tool-card" href="https://payhip.com/DevIntelStore" target="_blank" rel="noopener">
+      <strong>DevIntel Digital Store (Payhip)</strong>
+      <span>Download production starter kits, datasets &amp; engineering packs.</span>
+    </a>
+  </div>
+</section>
+    <footer class="footer">
+  <div class="ecosystem-links">
+    <a class="eco-pill" href="../index.html">Studio Home</a>
+    <a class="eco-pill" href="https://alexgootvn4-0605.github.io/ai-cloud-cost-calculator/" target="_blank" rel="noopener">AI &amp; Cloud Cost Calculator</a>
+    <a class="eco-pill" href="https://alexgootvn4-0605.github.io/openapi-to-mcp-studio/" target="_blank" rel="noopener">OpenAPI to MCP Studio</a>
+    <a class="eco-pill" href="https://alexgootvn4-0605.github.io/devintel-security-audits/" target="_blank" rel="noopener">DevIntel Security Audits</a>
+    <a class="eco-pill" href="https://payhip.com/DevIntelStore" target="_blank" rel="noopener">DevIntel Digital Store (Payhip)</a>
+  </div>
+  <div>100% client-side execution. No payloads, JWTs, .env secrets, or webhook keys leave your browser.</div>
+</footer>
+  </div>
+  <script type="module" src="../src/app.js"></script>
+</body>
+</html>

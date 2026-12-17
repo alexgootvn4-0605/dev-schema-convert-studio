@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JSON to Go Struct Converter (With json Tags &amp; Acronyms) | DevSchema Convert Studio</title>
+  <meta name="description" content="Generate idiomatic Go structs with json omitempty tags, normalized ID/URL/API acronyms, and pointer fields offline." />
+  <link rel="canonical" href="https://alexgootvn4-0605.github.io/dev-schema-convert-studio/tools/json-to-go-struct.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="JSON to Go Struct Converter (With json Tags &amp; Acronyms)" />
+  <meta property="og:description" content="Generate idiomatic Go structs with json omitempty tags, normalized ID/URL/API acronyms, and pointer fields offline." />
+  <meta property="og:url" content="https://alexgootvn4-0605.github.io/dev-schema-convert-studio/tools/json-to-go-struct.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "JSON to Go Struct Converter (With json Tags & Acronyms)",
+  "description": "Generate idiomatic Go structs with json omitempty tags, normalized ID/URL/API acronyms, and pointer fields offline.",
+  "url": "https://alexgootvn4-0605.github.io/dev-schema-convert-studio/tools/json-to-go-struct.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-icon" src="../favicon.svg" alt="DevSchema Studio" />
+        <div>
+          <div class="brand-title">
+            <a href="../index.html" style="color:inherit">DevSchema Convert Studio</a>
+            <span class="pill pill-emerald">100% Client-Side</span>
+            <span class="pill pill-cyan">Schema Inference</span>
+          </div>
+          <p class="brand-sub">Zero-server developer schema inference, RFC-4180 CSV, JWT, HMAC &amp; Cron workbench.</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="btn" href="../index.html">All 11 Engines</a>
+        <button id="theme-toggle" class="btn" type="button">Light Mode</button>
+      </div>
+    </header>
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>/</span>
+      <span>Schema Inference</span>
+      <span>/</span>
+      <strong>JSON to Go Struct Converter</strong>
+    </nav>
+
+    <main id="workbench-root" class="workbench" data-tool-id="json-go" data-preset='{&quot;rootName&quot;:&quot;EventPayload&quot;,&quot;packageName&quot;:&quot;models&quot;,&quot;omitempty&quot;:true}'>
+      <div class="wb-header">
+        <div>
+          <h1 id="wb-title" class="wb-title">JSON to Go Struct Converter</h1>
+          <p id="wb-desc" class="wb-desc">Convert JSON objects into idiomatic Go structs with exported PascalCase fields, json struct tags, and slice/pointer inference.</p>
+        </div>
+        <div class="top-actions">
+          <button id="sample-btn" class="btn" type="button">Reset Sample</button>
+          <button id="clear-btn" class="btn btn-ghost" type="button">Clear</button>
+          <button id="run-btn" class="btn btn-primary" type="button">Convert</button>
+        </div>
+      </div>
+
+      <div id="options-bar" class="options-bar"></div>
+      <div id="extra-inputs" class="extra-inputs" style="display:none"></div>
+
+      <div class="split-panes">
+        <div class="pane">
+          <div class="pane-head">
+            <span id="input-label">Input</span>
+          </div>
+          <textarea id="input-editor" class="code-area" spellcheck="false" aria-label="Tool input"></textarea>
+        </div>
+        <div class="pane">
+          <div class="pane-head">
+            <span id="output-label">Output</span>
+            <div class="top-actions">
+              <button id="copy-btn" class="btn" type="button">Copy</button>
+              <button id="download-btn" class="btn" type="button">Download</button>
+            </div>
+          </div>
+          <textarea id="output-editor" class="code-area" readonly spellcheck="false" aria-label="Tool output"></textarea>
+        </div>
+      </div>
+
+      <div id="status-banner" class="status-banner">Ready.</div>
+    </main>
+
+    <section class="card">
+      <h2>Conversion Rules &amp; Behavior</h2>
+      <table class="ref-table">
+        <thead>
+          <tr>
+            <th>Input / Construct</th>
+            <th>Generated Output</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>integer</code></td><td><code>int64</code></td><td>64-bit safe integer</td></tr>
+          <tr><td><code>float</code></td><td><code>float64</code></td><td>IEEE-754 double</td></tr>
+          <tr><td><code>optional / nullable</code></td><td><code>*T</code></td><td>Pointer type with ,omitempty</td></tr>
+          <tr><td><code>id / url / api</code></td><td><code>ID / URL / API</code></td><td>Idiomatic Go initialisms</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Related Developer Converters</h2>
+      <div class="grid-4">
+        <a class="tool-card" href="./json-to-typescript.html">
+          <strong>JSON to TypeScript Interface Converter</strong>
+          <span>Convert nested JSON payloads and object arrays into strict TypeScript interfaces and union types 100% client-side.</span>
+        </a>
+        <a class="tool-card" href="./json-to-zod.html">
+          <strong>JSON to Zod Schema Generator</strong>
+          <span>Generate runtime Zod validation schemas with .email(), .uuid(), .url(), and .datetime() refinements from JSON in your browser.</span>
+        </a>
+        <a class="tool-card" href="./json-to-pydantic.html">
+          <strong>JSON to Python Pydantic v2 Model</strong>
+          <span>Generate Python 3.11+ Pydantic v2 BaseModel classes with Field(alias=...) and union types locally in browser.</span>
+        </a>
+        <a class="tool-card" href="./json-to-sql.html">
+          <strong>JSON to SQL CREATE TABLE Generator</strong>
+          <span>Generate PostgreSQL or SQLite CREATE TABLE DDL statements with UUID, TIMESTAMPTZ, JSONB, and NOT NULL inference.</span>
+        </a>
+        <a class="tool-card" href="./json-to-postgres-ddl.html">
+          <strong>JSON to PostgreSQL DDL Builder</strong>
+          <span>Turn JSON API payloads into PostgreSQL CREATE TABLE schemas with JSONB, UUID, DOUBLE PRECISION, and TIMESTAMPTZ.</span>
+        </a>
+        <a class="tool-card" href="./json-to-sqlite-schema.html">
+          <strong>JSON to SQLite Table Schema Generator</strong>
+          <span>Convert JSON samples into clean SQLite CREATE TABLE DDL using INTEGER, REAL, and TEXT affinity rules.</span>
+        </a>
+        <a class="tool-card" href="./json-to-csv.html">
+          <strong>JSON to RFC-4180 CSV Converter</strong>
+          <span>Flatten nested JSON arrays into RFC-4180 compliant CSV with proper quote escaping, multiline cells, and custom delimiters.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+  <h2>DevIntel Free Tools &amp; Ecosystem</h2>
+  <p>Explore companion client-side engineering tools, security checklists, and starter kits:</p>
+  <div class="grid-4">
+    <a class="tool-card" href="https://alexgootvn4-0605.github.io/ai-cloud-cost-calculator/" target="_blank" rel="noopener">
+      <strong>AI &amp; Cloud Cost Calculator</strong>
+      <span>Compare LLM API token spend, GPU cloud pricing &amp; RAG costs.</span>
+    </a>
+    <a class="tool-card" href="https://alexgootvn4-0605.github.io/openapi-to-mcp-studio/" target="_blank" rel="noopener">
+      <strong>OpenAPI to MCP Studio</strong>
+      <span>Convert OpenAPI 3.x specs into production MCP tool servers.</span>
+    </a>
+    <a class="tool-card" href="https://alexgootvn4-0605.github.io/devintel-security-audits/" target="_blank" rel="noopener">
+      <strong>DevIntel Security Audits</strong>
+      <span>OWASP API, KEV/CVE &amp; dependency security audit checklists.</span>
+    </a>
+    <a class="tool-card" href="https://payhip.com/DevIntelStore" target="_blank" rel="noopener">
+      <strong>DevIntel Digital Store (Payhip)</strong>
+      <span>Download production starter kits, datasets &amp; engineering packs.</span>
+    </a>
+  </div>
+</section>
+    <footer class="footer">
+  <div class="ecosystem-links">
+    <a class="eco-pill" href="../index.html">Studio Home</a>
+    <a class="eco-pill" href="https://alexgootvn4-0605.github.io/ai-cloud-cost-calculator/" target="_blank" rel="noopener">AI &amp; Cloud Cost Calculator</a>
+    <a class="eco-pill" href="https://alexgootvn4-0605.github.io/openapi-to-mcp-studio/" target="_blank" rel="noopener">OpenAPI to MCP Studio</a>
+    <a class="eco-pill" href="https://alexgootvn4-0605.github.io/devintel-security-audits/" target="_blank" rel="noopener">DevIntel Security Audits</a>
+    <a class="eco-pill" href="https://payhip.com/DevIntelStore" target="_blank" rel="noopener">DevIntel Digital Store (Payhip)</a>
+  </div>
+  <div>100% client-side execution. No payloads, JWTs, .env secrets, or webhook keys leave your browser.</div>
+</footer>
+  </div>
+  <script type="module" src="../src/app.js"></script>
+</body>
+</html>

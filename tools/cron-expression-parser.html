@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cron Expression Parser &amp; Human Explainer | DevSchema Convert Studio</title>
+  <meta name="description" content="Explain 5-field cron schedules and @daily/@hourly aliases in plain English and preview the next 5 UTC execution timestamps." />
+  <link rel="canonical" href="https://alexgootvn4-0605.github.io/dev-schema-convert-studio/tools/cron-expression-parser.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cron Expression Parser &amp; Human Explainer" />
+  <meta property="og:description" content="Explain 5-field cron schedules and @daily/@hourly aliases in plain English and preview the next 5 UTC execution timestamps." />
+  <meta property="og:url" content="https://alexgootvn4-0605.github.io/dev-schema-convert-studio/tools/cron-expression-parser.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Cron Expression Parser & Human Explainer",
+  "description": "Explain 5-field cron schedules and @daily/@hourly aliases in plain English and preview the next 5 UTC execution timestamps.",
+  "url": "https://alexgootvn4-0605.github.io/dev-schema-convert-studio/tools/cron-expression-parser.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-icon" src="../favicon.svg" alt="DevSchema Studio" />
+        <div>
+          <div class="brand-title">
+            <a href="../index.html" style="color:inherit">DevSchema Convert Studio</a>
+            <span class="pill pill-emerald">100% Client-Side</span>
+            <span class="pill pill-cyan">Scheduling</span>
+          </div>
+          <p class="brand-sub">Zero-server developer schema inference, RFC-4180 CSV, JWT, HMAC &amp; Cron workbench.</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="btn" href="../index.html">All 11 Engines</a>
+        <button id="theme-toggle" class="btn" type="button">Light Mode</button>
+      </div>
+    </header>
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>/</span>
+      <span>Scheduling</span>
+      <span>/</span>
+      <strong>Cron Expression Parser &amp; Explainer</strong>
+    </nav>
+
+    <main id="workbench-root" class="workbench" data-tool-id="cron-parser" data-preset='{&quot;count&quot;:5}'>
+      <div class="wb-header">
+        <div>
+          <h1 id="wb-title" class="wb-title">Cron Expression Parser &amp; Explainer</h1>
+          <p id="wb-desc" class="wb-desc">Decode complex cron strings with step values (*/15), ranges (9-17), and weekday names (MON-FRI) into clear schedules.</p>
+        </div>
+        <div class="top-actions">
+          <button id="sample-btn" class="btn" type="button">Reset Sample</button>
+          <button id="clear-btn" class="btn btn-ghost" type="button">Clear</button>
+          <button id="run-btn" class="btn btn-primary" type="button">Convert</button>
+        </div>
+      </div>
+
+      <div id="options-bar" class="options-bar"></div>
+      <div id="extra-inputs" class="extra-inputs" style="display:none"></div>
+
+      <div class="split-panes">
+        <div class="pane">
+          <div class="pane-head">
+            <span id="input-label">Input</span>
+          </div>
+          <textarea id="input-editor" class="code-area" spellcheck="false" aria-label="Tool input"></textarea>
+        </div>
+        <div class="pane">
+          <div class="pane-head">
+            <span id="output-label">Output</span>
+            <div class="top-actions">
+              <button id="copy-btn" class="btn" type="button">Copy</button>
+              <button id="download-btn" class="btn" type="button">Download</button>
+            </div>
+          </div>
+          <textarea id="output-editor" class="code-area" readonly spellcheck="false" aria-label="Tool output"></textarea>
+        </div>
+      </div>
+
+      <div id="status-banner" class="status-banner">Ready.</div>
+    </main>
+
+    <section class="card">
+      <h2>Conversion Rules &amp; Behavior</h2>
+      <table class="ref-table">
+        <thead>
+          <tr>
+            <th>Input / Construct</th>
+            <th>Generated Output</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>*/15</code></td><td><code>Every 15 units</code></td><td>Step interval syntax</td></tr>
+          <tr><td><code>9-17</code></td><td><code>Inclusive range</code></td><td>Business hours filter</td></tr>
+          <tr><td><code>MON-FRI / JAN-DEC</code></td><td><code>Named atoms</code></td><td>Case-insensitive month &amp; weekday names</td></tr>
+          <tr><td><code>@daily / @hourly</code></td><td><code>Macros supported</code></td><td>Expands standard Vixie cron aliases</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Related Developer Converters</h2>
+      <div class="grid-4">
+        <a class="tool-card" href="./cron-next-run-calculator.html">
+          <strong>Cron Next Run Calculator</strong>
+          <span>Calculate the next 5 to 20 UTC execution dates for any 5-field Unix cron expression instantly in your browser.</span>
+        </a>
+        <a class="tool-card" href="./json-to-typescript.html">
+          <strong>JSON to TypeScript Interface Converter</strong>
+          <span>Convert nested JSON payloads and object arrays into strict TypeScript interfaces and union types 100% client-side.</span>
+        </a>
+        <a class="tool-card" href="./json-to-zod.html">
+          <strong>JSON to Zod Schema Generator</strong>
+          <span>Generate runtime Zod validation schemas with .email(), .uuid(), .url(), and .datetime() refinements from JSON in your browser.</span>
+        </a>
+        <a class="tool-card" href="./json-to-go-struct.html">
+          <strong>JSON to Go Struct Converter</strong>
+          <span>Generate idiomatic Go structs with json omitempty tags, normalized ID/URL/API acronyms, and pointer fields offline.</span>
+        </a>
+        <a class="tool-card" href="./json-to-pydantic.html">
+          <strong>JSON to Python Pydantic v2 Model</strong>
+          <span>Generate Python 3.11+ Pydantic v2 BaseModel classes with Field(alias=...) and union types locally in browser.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+  <h2>DevIntel Free Tools &amp; Ecosystem</h2>
+  <p>Explore companion client-side engineering tools, security checklists, and starter kits:</p>
+  <div class="grid-4">
+    <a class="tool-card" href="https://alexgootvn4-0605.github.io/ai-cloud-cost-calculator/" target="_blank" rel="noopener">
+      <strong>AI &amp; Cloud Cost Calculator</strong>
+      <span>Compare LLM API token spend, GPU cloud pricing &amp; RAG costs.</span>
+    </a>
+    <a class="tool-card" href="https://alexgootvn4-0605.github.io/openapi-to-mcp-studio/" target="_blank" rel="noopener">
+      <strong>OpenAPI to MCP Studio</strong>
+      <span>Convert OpenAPI 3.x specs into production MCP tool servers.</span>
+    </a>
+    <a class="tool-card" href="https://alexgootvn4-0605.github.io/devintel-security-audits/" target="_blank" rel="noopener">
+      <strong>DevIntel Security Audits</strong>
+      <span>OWASP API, KEV/CVE &amp; dependency security audit checklists.</span>
+    </a>
+    <a class="tool-card" href="https://payhip.com/DevIntelStore" target="_blank" rel="noopener">
+      <strong>DevIntel Digital Store (Payhip)</strong>
+      <span>Download production starter kits, datasets &amp; engineering packs.</span>
+    </a>
+  </div>
+</section>
+    <footer class="footer">
+  <div class="ecosystem-links">
+    <a class="eco-pill" href="../index.html">Studio Home</a>
+    <a class="eco-pill" href="https://alexgootvn4-0605.github.io/ai-cloud-cost-calculator/" target="_blank" rel="noopener">AI &amp; Cloud Cost Calculator</a>
+    <a class="eco-pill" href="https://alexgootvn4-0605.github.io/openapi-to-mcp-studio/" target="_blank" rel="noopener">OpenAPI to MCP Studio</a>
+    <a class="eco-pill" href="https://alexgootvn4-0605.github.io/devintel-security-audits/" target="_blank" rel="noopener">DevIntel Security Audits</a>
+    <a class="eco-pill" href="https://payhip.com/DevIntelStore" target="_blank" rel="noopener">DevIntel Digital Store (Payhip)</a>
+  </div>
+  <div>100% client-side execution. No payloads, JWTs, .env secrets, or webhook keys leave your browser.</div>
+</footer>
+  </div>
+  <script type="module" src="../src/app.js"></script>
+</body>
+</html>

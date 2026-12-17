@@ -1,0 +1,11 @@
+{
+  "name": "dev-schema-convert-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "100% client-side privacy-first developer schema converter, RFC-4180 CSV/ENV/JWT/HMAC/Cron/Codec toolkit.",
+  "scripts": {
+    "build": "node scripts/build-pages.mjs",
+    "test": "node test/verify.mjs"
+  }
+}
